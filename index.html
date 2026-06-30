@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#6c5ce0;--ac-dk:#5a4bcc;--ac-soft:#f0edfb;--ink:#1a1a1f;--sub:#71717a;--line:#ececef;--soft:#f5f5f7;--font-sans:'IBM Plex Sans KR',sans-serif;--font-mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e7e7ec;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 14px;font-family:var(--font-sans)}
+.phone{width:390px;height:740px;max-height:calc(100vh - 48px);background:#fff;border:1px solid #dcdce2;border-radius:34px;box-shadow:0 14px 44px rgba(0,0,0,.16);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sbar{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;color:#3a3a40;font-weight:600;flex:none}
+.sbar .bat{display:inline-block;width:17px;height:9px;border:1px solid #3a3a40;border-radius:2px;position:relative}
+.sbar .bat::after{content:"";position:absolute;top:1.5px;left:1.5px;bottom:1.5px;width:10px;background:#3a3a40;border-radius:1px}
+.splash{position:absolute;inset:0;z-index:30;transition:opacity .5s ease;font-family:'Helvetica Neue',Arial,sans-serif}
+.splash.hide{opacity:0;pointer-events:none}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;transition:opacity .6s ease;padding:0 30px}
+.ph1{background:#0e0e0e;opacity:1}
+.ph1.hide{opacity:0}
+.ph2{background:#fff;opacity:0}
+.ph2.show{opacity:1}
+.wm{font-weight:800;letter-spacing:-.03em;line-height:1}
+.wm sup{font-size:.32em;font-weight:600;vertical-align:super;margin-left:1px}
+.ph1-fig{position:absolute;top:50%;left:50%;transform:translate(-50%,-48%);width:228px;filter:blur(7px) grayscale(1);opacity:.22}
+.stmt{font-size:13px;line-height:1.75;text-align:justify;text-align-last:justify;color:#141414;max-width:300px}
+.foot{font-size:11px;letter-spacing:.05em;color:#9a9a9a}
+.topbar{padding:10px 18px 0;flex:none}
+.tb-row{height:34px;display:flex;align-items:center;justify-content:space-between}
+.back{width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:24px;border:none;background:transparent}
+.steplbl{font-family:var(--font-mono);font-size:11px;color:var(--sub);letter-spacing:.08em}
+.tb-bar{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.tb-fill{height:100%;background:var(--ac);border-radius:3px;width:25%;transition:width .35s ease}
+.content{flex:1;overflow-y:auto;padding:18px}
+.title{font-size:21px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.sub{font-size:13.5px;color:var(--sub);margin-bottom:18px;line-height:1.5}
+.addrow{display:flex;gap:8px;margin-bottom:16px}
+.addopt{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;padding:11px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.addopt svg{width:17px;height:17px}
+.catlabel{font-size:12px;color:var(--sub);margin:10px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:20px;padding:5px 9px 5px 7px;font-size:12.5px;margin:0 6px 6px 0;color:var(--ink)}
+.chip .sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.chip .x{cursor:pointer;color:#a1a1aa;font-size:14px}
+.addform{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.addform select,.addform input{font-family:var(--font-sans);font-size:13px;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.addform input{flex:1;min-width:96px}
+.pdot{width:21px;height:21px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:inline-block}
+.pdot.on{border-color:var(--ink)}
+.addbtn{font-family:var(--font-sans);font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;border:none;background:var(--ink);color:#fff;cursor:pointer}
+.stylegrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stylecard{text-align:left;padding:14px;border-radius:15px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.stylecard.on{border:2px solid var(--ac);background:var(--ac-soft);padding:13.5px}
+.sname{font-size:14px;font-weight:600;color:var(--ink)}
+.sdesc{font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.4}
+.sswz{display:flex;gap:5px;margin-top:11px}
+.sswz span{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
+.temprow{display:flex;justify-content:space-between;font-size:13.5px;color:var(--sub);margin-bottom:9px}
+.temprow b{font-family:var(--font-mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.preset{font-size:12px;padding:7px 11px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
+.planrow{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.planrow .d{width:22px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.miniseg{display:flex;gap:6px;flex:1}
+.miniseg button{flex:1;font-size:12.5px;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.miniseg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;font-size:13px;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sum{font-size:12.5px;color:var(--sub);margin-bottom:6px;line-height:1.5}
+.sum b{color:var(--ink)}
+.reshint{font-size:11.5px;color:var(--ac-dk);margin-bottom:14px}
+.restag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:7px;background:var(--ac-soft);color:var(--ac-dk);font-weight:500}
+.rescap{font-size:11.5px;color:var(--sub);margin-top:5px;line-height:1.4}
+.bottom{flex:none;padding:12px 18px 20px}
+.cta{width:100%;height:52px;border-radius:15px;border:none;background:var(--ac);color:#fff;font-family:var(--font-sans);font-size:15px;font-weight:600;cursor:pointer}
+.ov{position:absolute;inset:0;background:#fff;z-index:20;display:none;flex-direction:column}
+.ov.show{display:flex}
+.ov-head{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);flex:none}
+.ov-head .t{font-size:15px;font-weight:600}
+.ov-head button{width:32px;height:32px;border:none;background:transparent;font-size:21px;cursor:pointer;color:var(--ink)}
+.ov-body{flex:1;overflow-y:auto;padding:18px}
+.cam{aspect-ratio:3/4;border-radius:18px;background:var(--soft);position:relative;display:flex;align-items:center;justify-content:center}
+.br{position:absolute;width:26px;height:26px;border:3px solid #cfcfd6}
+.br.tl{top:16px;left:16px;border-right:none;border-bottom:none}
+.br.tr{top:16px;right:16px;border-left:none;border-bottom:none}
+.br.bl{bottom:16px;left:16px;border-right:none;border-top:none}
+.br.brr{bottom:16px;right:16px;border-left:none;border-top:none}
+.fld{margin-bottom:14px}
+.fld .l{font-size:12px;color:var(--sub);margin-bottom:7px}
+.fld input,.fld select{font-family:var(--font-sans);font-size:13px;padding:9px;border-radius:10px;border:1px solid var(--line);width:100%;color:var(--ink);background:#fff}
+.bcat{display:inline-block;font-size:11px;padding:3px 9px;border-radius:7px;background:var(--ac-soft);color:var(--ac-dk)}
+.srch{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.srch svg{width:17px;height:17px;color:var(--sub)}
+.srch input{border:none;background:transparent;flex:1;font-family:var(--font-sans);font-size:14px;color:var(--ink);outline:none}
+.brow{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.brow .bsw{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);flex:none}
+.brow .bi{flex:1}.brow .bb{font-size:11px;color:var(--sub)}.brow .bn{font-size:13.5px;font-weight:500}
+.badd{font-size:12px;font-weight:600;color:var(--ac);border:1px solid var(--ac);border-radius:9px;padding:7px 12px;background:#fff;cursor:pointer}
+.brow.added .badd{color:#fff;background:var(--ac)}
+.pk-lab{font-size:12px;color:var(--sub);margin:12px 0 7px}
+.pk-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}
+.pk{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;padding:7px 10px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.pk.on{border:2px solid var(--ac);background:var(--ac-soft);padding:6px 9px}
+.pk-sw{width:13px;height:13px;border-radius:50%;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="sbar"><span>9:41</span><span style="display:flex;align-items:center;gap:6px"><span style="font-family:var(--font-mono);font-size:11px">5G</span><span class="bat"></span></span></div>
+  <div class="splash" id="splash">
+    <div class="ph ph1" id="ph1">
+      <svg class="ph1-fig" viewBox="0 0 200 380"><circle cx="100" cy="54" r="22" fill="#cfcfcf"/><rect x="74" y="82" width="52" height="120" rx="15" fill="#c2c2c2"/><rect x="80" y="196" width="16" height="152" rx="7" fill="#c2c2c2"/><rect x="104" y="196" width="16" height="152" rx="7" fill="#c2c2c2"/></svg>
+      <div style="flex:1"></div>
+      <div class="wm" style="color:#fff;font-size:58px">Closy<sup>&reg;</sup></div>
+      <div style="flex:1.1"></div>
+    </div>
+    <div class="ph ph2" id="ph2">
+      <div style="flex:1"></div>
+      <div class="wm" style="color:#111;font-size:40px">Closy<sup>&reg;</sup></div>
+      <div style="flex:1.3"></div>
+      <p class="stmt">Closy is a personal styling studio that plans your week with clarity and confidence. every look is composed from your own closet, built to fit who you are and how you want to be seen.</p>
+      <div style="flex:0.7"></div>
+      <div class="foot">www.closy.studio</div>
+      <div style="flex:0.35"></div>
+    </div>
+  </div>
+  <div class="topbar"><div class="tb-row"><button class="back" id="backBtn">‹</button><span class="steplbl" id="steplbl">1 / 4</span></div><div class="tb-bar"><div class="tb-fill" id="tbfill"></div></div></div>
+  <div class="content" id="content">
+    <section class="pane">
+      <div class="title">내 옷을 등록해요</div>
+      <div class="sub">직접 추가하거나, 사진·브랜드 검색으로 채워요.</div>
+      <div class="addrow">
+        <button class="addopt" id="openPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.3"/><path d="M8.5 7l1-2h5l1 2"/></svg>사진으로 등록</button>
+        <button class="addopt" id="openBrand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.2-4.2"/></svg>브랜드 검색</button>
+      </div>
+      <div id="closet"></div>
+      <div class="addform">
+        <select id="acat"><option value="top">상의</option><option value="bottom">하의</option><option value="shoes">신발</option></select>
+        <input id="aname" placeholder="직접 추가 · 예: 베이지 코트">
+        <select id="aform"><option value="0">캐주얼</option><option value="1" selected>스마트</option><option value="2">정장</option></select>
+        <select id="asea"><option>사계절</option><option>봄·가을</option><option>여름</option><option>겨울</option></select>
+        <button class="addbtn" id="addBtn">추가</button>
+        <div id="apal" style="display:flex;gap:6px;flex-basis:100%"></div>
+      </div>
+    </section>
+    <section class="pane">
+      <div class="title">어떤 스타일을 좋아해요?</div>
+      <div class="sub">옷장 옷을 어떤 무드로 입을지 골라요.</div>
+      <div class="stylegrid" id="styleGrid">
+        <button class="stylecard on" data-s="minimal"><div class="sname">미니멀·깔끔</div><div class="sdesc">무채색 위주, 군더더기 없이</div><div class="sswz"><span style="background:#f3f2ec"></span><span style="background:#8b8b8b"></span><span style="background:#2a2a2a"></span></div></button>
+        <button class="stylecard" data-s="basic"><div class="sname">베이식·무난</div><div class="sdesc">기본에 충실한 데일리</div><div class="sswz"><span style="background:#f3f2ec"></span><span style="background:#2c3a56"></span><span style="background:#d6c29c"></span></div></button>
+        <button class="stylecard" data-s="casual"><div class="sname">캐주얼</div><div class="sdesc">편안하고 자연스럽게</div><div class="sswz"><span style="background:#41648a"></span><span style="background:#d6c29c"></span><span style="background:#7a8a5a"></span></div></button>
+        <button class="stylecard" data-s="chic"><div class="sname">시크·모던</div><div class="sdesc">차분한 무채·한색 조합</div><div class="sswz"><span style="background:#2a2a2a"></span><span style="background:#2c3a56"></span><span style="background:#8b8b8b"></span></div></button>
+      </div>
+    </section>
+    <section class="pane">
+      <div class="title">이번 주 상황을 정해요</div>
+      <div class="sub">요일마다 캐주얼·스마트·정장을 골라요.</div>
+      <div class="temprow"><span>기온</span><b><span id="tempV">18</span>°C</b></div>
+      <input type="range" id="temp" min="-2" max="32" value="18">
+      <div class="presets" id="presets"><button class="preset" data-p="2,1,0,1,0">균형 (캐2·스2·정1)</button><button class="preset" data-p="2,2,1,2,1">정장 위주</button><button class="preset" data-p="1,0,0,1,0">캐주얼 위주</button></div>
+      <div id="plan"></div>
+    </section>
+    <section class="pane">
+      <div class="title">이번 주 코디를 완성했어요</div>
+      <div class="sum" id="resSummary"></div>
+      <div class="reshint">코디를 누르면 내 모습으로 입어볼 수 있어요</div>
+      <div id="resGrid"></div>
+    </section>
+  </div>
+  <div class="bottom"><button class="cta" id="nextBtn">스타일 고르기</button></div>
+
+  <div class="ov" id="photoOv"><div class="ov-head"><button id="photoClose">‹</button><span class="t">사진으로 등록</span><span style="width:32px"></span></div><div class="ov-body" id="photoBody"></div><div class="bottom"><button class="cta" id="photoCta">촬영하기</button></div></div>
+  <div class="ov" id="brandOv"><div class="ov-head"><button id="brandClose">‹</button><span class="t">브랜드 검색</span><span style="width:32px"></span></div><div class="ov-body"><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.2-4.2"/></svg><input id="bq" placeholder="브랜드·상품 검색 (예: 유니클로, 셔츠)"></div><div id="brandList"></div></div><div class="bottom"><button class="cta" id="brandDone">옷장으로 돌아가기</button></div></div>
+  <div class="ov" id="tryOv"><div class="ov-head"><button id="tryClose">×</button><span class="t" id="tryTitle">내 모습으로 입어보기</span><span style="width:32px"></span></div><div class="ov-body" id="tryBody"></div><div class="bottom"><button class="cta" id="trySave">이 코디로 저장하기</button></div></div>
+</div>
+
+<script>
+const PAL=[['#f3f2ec','neutral','화이트'],['#2a2a2a','neutral','블랙'],['#8b8b8b','neutral','그레이'],['#2c3a56','cool','네이비'],['#b9d2e6','cool','라이트블루'],['#41648a','cool','블루'],['#d6c29c','earth','베이지'],['#6b4a2f','earth','브라운'],['#7a8a5a','earth','카키'],['#a85a5a','warm','버건디']];
+const SEASON={'사계절':[-2,32],'봄·가을':[8,23],'여름':[18,32],'겨울':[-2,14]};
+let closet={
+  top:[{id:'t1',name:'흰 셔츠',f:2,color:'neutral',sw:'#f3f2ec',min:10,max:27,long:false},{id:'t2',name:'라이트블루 셔츠',f:2,color:'cool',sw:'#b9d2e6',min:12,max:30,long:false},{id:'t3',name:'네이비 니트',f:1,color:'cool',sw:'#2c3a56',min:2,max:18,long:true},{id:'t4',name:'베이지 가디건',f:1,color:'earth',sw:'#d6c29c',min:8,max:23,long:true},{id:'t5',name:'차콜 맨투맨',f:0,color:'neutral',sw:'#48484a',min:-2,max:17,long:true}],
+  bottom:[{id:'b1',name:'블랙 슬랙스',f:2,color:'neutral',sw:'#2a2a2a',min:-2,max:32},{id:'b2',name:'그레이 슬랙스',f:2,color:'neutral',sw:'#8b8b8b',min:-2,max:32},{id:'b3',name:'베이지 치노',f:1,color:'earth',sw:'#cdb78d',min:6,max:32},{id:'b4',name:'데님 팬츠',f:0,color:'cool',sw:'#41648a',min:-2,max:27}],
+  shoes:[{id:'s1',name:'검정 로퍼',f:2,color:'neutral',sw:'#262626',sneaker:false},{id:'s2',name:'브라운 더비',f:1,color:'earth',sw:'#6b4a2f',sneaker:false},{id:'s3',name:'흰 스니커즈',f:0,color:'neutral',sw:'#eeede5',sneaker:true}]
+};
+const CATALOG=[
+  {brand:'COS',name:'옥스포드 셔츠',cat:'top',color:'neutral',sw:'#f3f2ec',f:2,long:false,min:10,max:27},
+  {brand:'유니클로',name:'메리노 니트',cat:'top',color:'cool',sw:'#2c3a56',f:1,long:true,min:2,max:18},
+  {brand:'COS',name:'캐시미어 가디건',cat:'top',color:'earth',sw:'#d6c29c',f:1,long:true,min:8,max:23},
+  {brand:'유니클로',name:'BD 셔츠',cat:'top',color:'cool',sw:'#b9d2e6',f:2,long:false,min:12,max:30},
+  {brand:'무신사 스탠다드',name:'와이드 슬랙스',cat:'bottom',color:'neutral',sw:'#2a2a2a',f:2,min:-2,max:32},
+  {brand:'ZARA',name:'치노 팬츠',cat:'bottom',color:'earth',sw:'#cdb78d',f:1,min:6,max:32},
+  {brand:'무신사 스탠다드',name:'데님 팬츠',cat:'bottom',color:'cool',sw:'#41648a',f:0,min:-2,max:27},
+  {brand:'마시모두띠',name:'울 슬랙스',cat:'bottom',color:'neutral',sw:'#8b8b8b',f:2,min:-2,max:24},
+  {brand:'나이키',name:'코트 스니커즈',cat:'shoes',color:'neutral',sw:'#eeede5',f:0,sneaker:true},
+  {brand:'아디다스',name:'삼바',cat:'shoes',color:'neutral',sw:'#2a2a2a',f:0,sneaker:true},
+  {brand:'닥터마틴',name:'첼시 부츠',cat:'shoes',color:'neutral',sw:'#262626',f:1,sneaker:false},
+  {brand:'세이브',name:'스웨이드 로퍼',cat:'shoes',color:'earth',sw:'#6b4a2f',f:2,sneaker:false}
+];
+const SCANS=[{cat:'top',name:'촬영한 셔츠',color:'neutral',sw:'#f3f2ec',f:1,long:false},{cat:'bottom',name:'촬영한 데님',color:'cool',sw:'#41648a',f:0},{cat:'shoes',name:'촬영한 스니커즈',color:'neutral',sw:'#eeede5',f:0,sneaker:true},{cat:'top',name:'촬영한 니트',color:'earth',sw:'#d6c29c',f:1,long:true}];
+const DAYS=['월','화','수','목','금'], FL=['캐주얼','스마트','정장'], FILL=[25,50,75,100], CTA=['스타일 고르기','상황 정하기','코디 만들기','처음부터 다시'];
+const PASTEL=['#dfeaf6','#e4eedd','#f4ecd9','#efe6f3','#f7e3ea','#dff0ea'];
+const CATN={top:'상의',bottom:'하의',shoes:'신발'};
+let style='minimal',temp=18,plan=[2,1,0,1,0],uid=100,selSw=PAL[0][0],selFam=PAL[0][1],cur=0,weekRes=[],tryDay=0,workSel={},scanI=0,photoItem=null,photoCap=false,added=new Set();
+const $=id=>document.getElementById(id);
+const key=o=>o.t.id+'|'+o.b.id+'|'+o.s.id;
+const harmony=(a,b)=>a==='neutral'||b==='neutral'?2:a===b?1:(a==='earth'||b==='earth'?1:0);
+function styleScore(o,st){const it=[o.t,o.b,o.s];if(st==='minimal')return it.filter(i=>i.color==='neutral').length;if(st==='casual')return it.filter(i=>['earth','cool'].includes(i.color)).length;if(st==='chic')return it.filter(i=>['neutral','cool'].includes(i.color)).length;return 0;}
+function gTop(f,long){const d=long?"M50 10 C45 10 41 12 39 16 L24 22 L8 70 L20 76 L31 42 L31 90 L69 90 L69 42 L80 76 L92 70 L76 22 L61 16 C59 12 55 10 50 10 Z":"M50 10 C45 10 41 12 39 16 L24 22 L14 38 L26 44 L31 37 L31 90 L69 90 L69 37 L74 44 L86 38 L76 22 L61 16 C59 12 55 10 50 10 Z";return '<path d="'+d+'" fill="'+f+'" stroke="#00000026" stroke-width="1.4" stroke-linejoin="round"/><path d="M41 15 Q50 24 59 15" fill="none" stroke="#00000026" stroke-width="1.4"/>';}
+function gPants(f){return '<path d="M30 8 L70 8 L66 90 L54 90 L50 44 L46 90 L34 90 Z" fill="'+f+'" stroke="#00000026" stroke-width="1.4" stroke-linejoin="round"/>';}
+function gShoe(f,sn){let b='<path d="M12 64 Q12 46 36 46 L60 46 Q84 48 90 64 L90 66 Q90 70 84 70 L16 70 Q12 70 12 64 Z" fill="'+f+'" stroke="#00000026" stroke-width="1.4" stroke-linejoin="round"/>';if(sn)b+='<path d="M13 67 H89" fill="none" stroke="#ffffffcc" stroke-width="3"/>';return b;}
+function tileSVG(o,i,day){const badge='<rect x="12" y="12" width="36" height="23" rx="7" fill="#ffffffcc"/><text x="30" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#3a3a3a">'+day+'</text>';return '<svg viewBox="0 0 300 300" width="100%" style="display:block"><rect width="300" height="300" rx="16" fill="'+PASTEL[i%PASTEL.length]+'"/><g transform="translate(80,24) scale(1.45)">'+gTop(o.t.sw,o.t.long)+'</g><g transform="translate(44,150) scale(1.22)">'+gPants(o.b.sw)+'</g><g transform="translate(176,204) scale(1.08)">'+gShoe(o.s.sw,o.s.sneaker)+'</g>'+badge+'</svg>';}
+function figureSVG(o,bg){const skin='#e7c4a0',hair='#2e2620',ls=o.t.long;const td=ls?"M68 90 L60 100 L48 162 L62 168 L74 118 L74 210 L126 210 L126 118 L138 168 L152 162 L140 100 L132 90 C120 102 80 102 68 90 Z":"M68 90 L58 100 L50 134 L64 140 L74 116 L74 210 L126 210 L126 116 L136 140 L150 134 L142 100 L132 90 C120 102 80 102 68 90 Z";return '<svg viewBox="0 0 200 384" width="100%" style="display:block;max-width:188px;margin:0 auto"><rect width="200" height="384" rx="18" fill="'+bg+'"/><path d="M72 58 Q72 30 100 30 Q128 30 128 58 L128 66 L72 66 Z" fill="'+hair+'"/><circle cx="100" cy="60" r="25" fill="'+skin+'"/><path d="M73 56 Q72 34 100 33 Q128 34 127 56 Q120 44 100 44 Q80 44 73 56 Z" fill="'+hair+'"/><rect x="92" y="78" width="16" height="12" fill="'+skin+'"/><path d="'+td+'" fill="'+o.t.sw+'" stroke="#0000001f" stroke-width="1.2" stroke-linejoin="round"/><circle cx="55" cy="166" r="7" fill="'+skin+'"/><circle cx="145" cy="166" r="7" fill="'+skin+'"/><path d="M74 206 L126 206 L122 330 L104 330 L100 248 L96 330 L78 330 Z" fill="'+o.b.sw+'" stroke="#0000001f" stroke-width="1.2" stroke-linejoin="round"/><path d="M74 330 L96 330 Q102 331 102 339 Q102 347 94 347 L73 347 Q69 347 69 341 Q69 330 74 330 Z" fill="'+o.s.sw+'" stroke="#0000001f" stroke-width="1"/><path d="M104 330 L126 330 Q131 331 131 339 Q131 347 124 347 L104 347 Q100 347 100 341 Q100 330 104 330 Z" fill="'+o.s.sw+'" stroke="#0000001f" stroke-width="1"/></svg>';}
+function renderCloset(){let h='';for(const cat of ['top','bottom','shoes']){h+='<div class="catlabel">'+CATN[cat]+' ('+closet[cat].length+')</div><div>';h+=closet[cat].map(it=>'<span class="chip"><span class="sw" style="background:'+it.sw+'"></span>'+it.name+'<span class="x" data-cat="'+cat+'" data-id="'+it.id+'">×</span></span>').join('')||'<span style="font-size:12px;color:var(--sub)">옷을 추가해 보세요</span>';h+='</div>';}$('closet').innerHTML=h;}
+function renderPal(){$('apal').innerHTML=PAL.map((p,i)=>'<span class="pdot '+(p[0]===selSw?'on':'')+'" data-i="'+i+'" style="background:'+p[0]+'" title="'+p[2]+'"></span>').join('');}
+function renderPlan(){$('plan').innerHTML=DAYS.map((d,i)=>'<div class="planrow"><span class="d">'+d+'</span><div class="miniseg" data-d="'+i+'">'+FL.map((f,fi)=>'<button data-f="'+fi+'" class="'+(plan[i]===fi?'on':'')+'">'+f+'</button>').join('')+'</div></div>').join('');}
+function generate(){
+  const wornK=new Set(),wornI=new Set(),res=[];
+  for(let d=0;d<5;d++){const req=plan[d];
+    const okT=it=>temp>=it.min&&temp<=it.max,okF=it=>Math.abs(it.f-req)<=1;
+    const p={top:closet.top.filter(it=>okT(it)&&okF(it)),bottom:closet.bottom.filter(it=>okT(it)&&okF(it)),shoes:closet.shoes.filter(okF)};
+    const cd=[];for(const t of p.top)for(const b of p.bottom){const cc=harmony(t.color,b.color);for(const s of p.shoes){const cs=cc+harmony(b.color,s.color);const fs=6-(Math.abs(t.f-req)+Math.abs(b.f-req)+Math.abs(s.f-req));const v=[t.id,b.id,s.id].filter(id=>!wornI.has(id)).length;cd.push({t,b,s,total:cs+fs+v+styleScore({t,b,s},style)});}}
+    cd.sort((a,b)=>b.total-a.total);const best=cd.find(o=>!wornK.has(key(o)))||null;res.push({req,best});
+    if(best){wornK.add(key(best));[best.t.id,best.b.id,best.s.id].forEach(id=>wornI.add(id));}
+  }
+  weekRes=res;renderResults();
+}
+function renderResults(){
+  const total=closet.top.length+closet.bottom.length+closet.shoes.length;
+  const lbl={minimal:'미니멀·깔끔',basic:'베이식·무난',casual:'캐주얼',chic:'시크·모던'}[style];
+  const made=weekRes.filter(r=>r.best).length;
+  $('resSummary').innerHTML='옷장 <b>'+total+'벌</b>을 분석했어요 · <b>'+lbl+'</b> · '+temp+'°C · 겹치지 않는 <b>'+made+'일</b> 코디예요';
+  $('resGrid').innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">'+weekRes.map((r,i)=>{
+    if(!r.best)return '<div><div style="aspect-ratio:1;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--sub);text-align:center;padding:10px">'+DAYS[i]+'<br>옷을 더 추가하면<br>코디를 만들 수 있어요</div></div>';
+    return '<div data-day="'+i+'" style="cursor:pointer">'+tileSVG(r.best,i,DAYS[i])+'<div style="margin-top:6px"><span class="restag">'+FL[r.req]+'</span></div><div class="rescap">'+r.best.t.name+' · '+r.best.b.name+' · '+r.best.s.name+'</div></div>';
+  }).join('')+'</div>';
+}
+const panes=[...document.querySelectorAll('.pane')];
+function showStep(i){cur=i;panes.forEach((p,idx)=>p.style.display=idx===i?'block':'none');$('content').scrollTop=0;$('tbfill').style.width=FILL[i]+'%';$('steplbl').textContent=(i+1)+' / 4';$('backBtn').style.visibility=i===0?'hidden':'visible';$('nextBtn').textContent=CTA[i];}
+function renderPhoto(){
+  if(!photoCap){$('photoBody').innerHTML='<div class="cam"><span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span><span style="font-size:13px;color:var(--sub)">옷을 화면 안에 두고 촬영해요</span></div><div style="font-size:12px;color:var(--sub);text-align:center;margin-top:14px">촬영하면 종류와 색을 자동으로 인식해요</div>';$('photoCta').textContent='촬영하기';return;}
+  const it=photoItem,prev=it.cat==='top'?gTop(it.sw,it.long):it.cat==='bottom'?gPants(it.sw):gShoe(it.sw,it.sneaker);
+  $('photoBody').innerHTML='<div style="text-align:center"><svg viewBox="0 0 100 100" width="118" height="118" style="background:var(--soft);border-radius:16px">'+prev+'</svg></div><div style="text-align:center;font-size:12px;color:var(--sub);margin:8px 0 18px">이렇게 인식했어요 · 맞게 고쳐도 돼요</div><div class="fld"><div class="l">이름</div><input id="pName" value="'+it.name+'"></div><div class="fld"><div class="l">종류</div><span class="bcat">'+CATN[it.cat]+'</span></div><div class="fld"><div class="l">색</div><div id="pPal" style="display:flex;gap:6px"></div></div><div class="fld"><div class="l">격식</div><div class="seg" id="pForm">'+FL.map((f,i)=>'<button data-f="'+i+'" class="'+(it.f===i?'on':'')+'">'+f+'</button>').join('')+'</div></div><div class="fld"><div class="l">계절</div><select id="pSea">'+Object.keys(SEASON).map(s=>'<option>'+s+'</option>').join('')+'</select></div>';
+  $('pPal').innerHTML=PAL.map((p,i)=>'<span class="pdot '+(p[0]===it.sw?'on':'')+'" data-i="'+i+'" style="background:'+p[0]+'"></span>').join('');
+  $('photoCta').textContent='이 옷 저장하기';
+}
+$('openPhoto').onclick=()=>{photoCap=false;renderPhoto();$('photoOv').classList.add('show');};
+$('photoClose').onclick=()=>$('photoOv').classList.remove('show');
+$('photoCta').onclick=()=>{
+  if(!photoCap){const s=SCANS[scanI%SCANS.length];scanI++;photoItem=Object.assign({},s,{id:'u'+(uid++)});photoCap=true;renderPhoto();}
+  else{const it=photoItem;it.name=$('pName').value.trim()||it.name;const r=SEASON[$('pSea').value];it.min=r[0];it.max=r[1];if(it.cat==='top')it.long=(it.f<=1);if(it.cat==='shoes')it.sneaker=(it.f===0);closet[it.cat].push(it);photoCap=false;renderCloset();$('photoOv').classList.remove('show');}
+};
+$('photoBody').onclick=e=>{const d=e.target.closest('.pdot');if(d){photoItem.sw=PAL[+d.dataset.i][0];photoItem.color=PAL[+d.dataset.i][1];renderPhoto();return;}const b=e.target.closest('#pForm button');if(b){photoItem.f=+b.dataset.f;[...b.parentElement.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');}};
+function renderBrand(q){q=(q||'').trim();$('brandList').innerHTML=CATALOG.map((c,i)=>{if(q&&!(c.brand+c.name).toLowerCase().includes(q.toLowerCase()))return '';return '<div class="brow '+(added.has(i)?'added':'')+'"><span class="bsw" style="background:'+c.sw+'"></span><div class="bi"><div class="bb">'+c.brand+' · '+CATN[c.cat]+'</div><div class="bn">'+c.name+'</div></div><button class="badd" data-i="'+i+'">'+(added.has(i)?'담김':'담기')+'</button></div>';}).join('')||'<div style="font-size:13px;color:var(--sub);padding:20px 0;text-align:center">검색 결과가 없어요</div>';}
+$('openBrand').onclick=()=>{renderBrand('');$('bq').value='';$('brandOv').classList.add('show');};
+$('brandClose').onclick=()=>$('brandOv').classList.remove('show');
+$('brandDone').onclick=()=>$('brandOv').classList.remove('show');
+$('bq').oninput=e=>renderBrand(e.target.value);
+$('brandList').onclick=e=>{const b=e.target.closest('.badd');if(!b)return;const i=+b.dataset.i;if(added.has(i))return;const c=CATALOG[i];closet[c.cat].push(Object.assign({},c,{id:'u'+(uid++)}));added.add(i);renderBrand($('bq').value);renderCloset();};
+function renderTry(){const o={t:workSel.top,b:workSel.bottom,s:workSel.shoes};
+  const pk=cat=>'<div class="pk-lab">'+CATN[cat]+'</div><div class="pk-row">'+closet[cat].map(it=>'<button class="pk '+(workSel[cat].id===it.id?'on':'')+'" data-cat="'+cat+'" data-id="'+it.id+'"><span class="pk-sw" style="background:'+it.sw+'"></span>'+it.name+'</button>').join('')+'</div>';
+  $('tryBody').innerHTML=figureSVG(o,PASTEL[tryDay%PASTEL.length])+'<div style="text-align:center;font-size:12.5px;color:var(--sub);margin:10px 0 4px">'+o.t.name+' · '+o.b.name+' · '+o.s.name+'</div>'+pk('top')+pk('bottom')+pk('shoes');
+}
+function openTry(i){tryDay=i;const b=weekRes[i].best;workSel={top:b.t,bottom:b.b,shoes:b.s};$('tryTitle').textContent=DAYS[i]+'요일 · 입어보기';renderTry();$('tryOv').classList.add('show');}
+$('resGrid').onclick=e=>{const c=e.target.closest('[data-day]');if(c)openTry(+c.dataset.day);};
+$('tryBody').onclick=e=>{const p=e.target.closest('.pk');if(!p)return;const it=closet[p.dataset.cat].find(x=>x.id===p.dataset.id);workSel[p.dataset.cat]=it;renderTry();};
+$('tryClose').onclick=()=>$('tryOv').classList.remove('show');
+$('trySave').onclick=()=>{weekRes[tryDay].best={t:workSel.top,b:workSel.bottom,s:workSel.shoes};renderResults();$('tryOv').classList.remove('show');};
+$('closet').onclick=e=>{const x=e.target.closest('.x');if(!x)return;closet[x.dataset.cat]=closet[x.dataset.cat].filter(it=>it.id!==x.dataset.id);renderCloset();};
+$('apal').onclick=e=>{const d=e.target.closest('.pdot');if(!d)return;selSw=PAL[+d.dataset.i][0];selFam=PAL[+d.dataset.i][1];renderPal();};
+$('addBtn').onclick=()=>{const cat=$('acat').value,name=$('aname').value.trim()||'새 아이템',f=+$('aform').value,r=SEASON[$('asea').value];const it={id:'u'+(uid++),name,color:selFam,sw:selSw,f,min:r[0],max:r[1]};if(cat==='top')it.long=(f<=1);if(cat==='shoes')it.sneaker=(f===0);closet[cat].push(it);$('aname').value='';renderCloset();};
+$('styleGrid').onclick=e=>{const c=e.target.closest('.stylecard');if(!c)return;[...$('styleGrid').children].forEach(b=>b.classList.remove('on'));c.classList.add('on');style=c.dataset.s;};
+$('temp').oninput=e=>{temp=+e.target.value;$('tempV').textContent=e.target.value;};
+$('presets').onclick=e=>{const b=e.target.closest('.preset');if(!b)return;plan=b.dataset.p.split(',').map(Number);renderPlan();};
+$('plan').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const seg=e.target.closest('.miniseg'),d=+seg.dataset.d;plan[d]=+e.target.dataset.f;[...seg.children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');};
+$('backBtn').onclick=()=>{if(cur>0)showStep(cur-1);};
+$('nextBtn').onclick=()=>{if(cur===0)showStep(1);else if(cur===1)showStep(2);else if(cur===2){generate();showStep(3);}else{showStep(0);}};
+function endSplash(){$('splash').classList.add('hide');}
+setTimeout(()=>{$('ph1').classList.add('hide');$('ph2').classList.add('show');},1600);
+setTimeout(endSplash,3400);
+$('splash').onclick=endSplash;
+renderCloset();renderPal();renderPlan();showStep(0);
+</script>
+</body>
+</html>
